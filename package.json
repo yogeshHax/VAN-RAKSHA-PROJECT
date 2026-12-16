@@ -1,0 +1,59 @@
+{
+  "name": "van-raksha",
+  "version": "0.1.0",
+  "private": true,
+  "description": "VAN-RAKSHA — A Technology-Driven Network for Forest and Urban Tree Protection",
+  "scripts": {
+    "dev": "next dev -p 3000 --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start -p 3000 -H 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "db:reset": "node scripts/seed-demo.mjs --reset",
+    "db:refresh": "node scripts/seed-demo.mjs",
+    "db:geo-only": "node scripts/seed-demo.mjs --clean",
+    "db:clean-demo": "node scripts/clean-demo.mjs",
+    "db:migrate-nochange": "node scripts/migrate-nochange-cases.mjs",
+    "db:dedupe": "node scripts/dedupe-observations.mjs",
+    "db:baseline": "node scripts/py.mjs backend/pipeline/seasonal_baseline.py",
+    "research:evaluate": "node scripts/evaluate.mjs",
+    "research:validate": "node scripts/validate.mjs",
+    "research:seasonal": "node scripts/seasonal-separability.mjs",
+    "coverage:report": "node scripts/coverage-report.mjs",
+    "ingest:reliability": "node scripts/ingestion-reliability.mjs",
+    "auth:connectors": "node scripts/authorisation-connectors.mjs",
+    "region:add": "node scripts/add-region.mjs",
+    "geo:fetch": "node scripts/fetch-delhi-geo.mjs",
+    "pipeline:check": "node scripts/py.mjs backend/pipeline/sentinel2_delhi.py --check",
+    "pipeline:run": "node scripts/py.mjs backend/pipeline/sentinel2_delhi.py --run",
+    "pipeline:baseline": "node scripts/py.mjs backend/pipeline/sentinel2_delhi.py --baseline --months 12 --zones 8 --cloud 30 --workers 3",
+    "detect:delhi": "node scripts/py.mjs backend/pipeline/change_detection.py --run --state IN-DL --min-decline 0.20 --min-area-pct 0.02",
+    "org:ingest": "node scripts/ingest-organisations.mjs",
+    "org:regeocode": "node scripts/ingest-organisations.mjs --skip-fetch",
+    "api": "node scripts/py.mjs -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.474.0",
+    "maplibre-gl": "^4.7.1",
+    "next": "15.1.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "recharts": "^2.15.0",
+    "tailwind-merge": "^2.6.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.7",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3"
+  },
+  "allowScripts": {
+    "better-sqlite3@11.10.0": true,
+    "sharp@0.33.5": true
+  }
+}

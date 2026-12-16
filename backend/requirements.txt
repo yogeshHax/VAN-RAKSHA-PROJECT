@@ -1,0 +1,11 @@
+fastapi>=0.115
+uvicorn[standard]>=0.32
+numpy>=2.0
+rasterio>=1.4
+requests>=2.32
+pillow>=11.0
+
+# Research extensions (only needed for the evaluation notebook / cross-validation work)
+# scikit-learn>=1.5
+# geopandas>=1.0
+# shapely>=2.0

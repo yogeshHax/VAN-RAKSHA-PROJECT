@@ -1,0 +1,14 @@
+{
+  "provider": "RESEND",
+  "description": "Outbound email transport for evidence-based organisation outreach. Sending is disabled by default. A draft must be approved by a named reviewer other than its author, and delivery is only marked confirmed when the provider webhook reports it.",
+  "required_environment_variables": {
+    "VR_EMAIL_ENABLED": "Set to the exact string true to allow any outbound sending.",
+    "RESEND_API_KEY": "Provider API key. Create it in the Resend dashboard; never commit it.",
+    "VR_EMAIL_FROM": "A sender address on a domain verified with the provider, for example VAN-RAKSHA <outreach@your-verified-domain.org>.",
+    "VR_EMAIL_TEST_RECIPIENT": "Optional. When set, the send route refuses every recipient except this address. Use it to test safely.",
+    "VR_EMAIL_WEBHOOK_SECRET": "Optional. Shared secret expected in the x-vr-webhook-secret header before a delivery event can upgrade a message to DELIVERY_CONFIRMED.",
+    "NEXT_PUBLIC_APP_URL": "Public base URL used in the map link inside each email."
+  },
+  "status": "NOT_CONFIGURED",
+  "tested": "No email was sent during implementation. The send route returns a blocked error when configuration is missing, and a test-mode recipient guard prevents accidental sending to real organisations."
+}

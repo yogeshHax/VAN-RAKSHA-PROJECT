@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * VAN-RAKSHA visual system — adapted from the Approva dashboard language.
+ *
+ * Mint canvas, hard black outlines, offset shadows, white working surfaces.
+ * Colour is functional only:
+ *   green — verified or successfully completed
+ *   amber — pending review or uncertain evidence
+ *   red   — errors and confirmed adverse outcomes
+ * Black is the default for text, rules and structure.
+ */
+:root {
+  --bg: 200 246 219;
+  --surface: 255 255 255;
+  --surface-2: 233 251 241;
+  --line: 12 18 14;
+  --ink: 12 18 14;
+  --ink-2: 46 60 50;
+  --ink-3: 94 110 99;
+  --canopy: 18 122 62;
+  --canopy-dim: 12 82 42;
+  --watch: 176 104 0;
+  --alert: 176 38 32;
+  --info: 12 18 14;
+  color-scheme: light;
+}
+
+* {
+  border-color: rgb(var(--line));
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--ink));
+  font-family: var(--font-body, "Hanken Grotesk", "Segoe UI", system-ui, sans-serif);
+  font-feature-settings: "cv02", "cv03", "tnum";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgb(var(--ink));
+  color: rgb(var(--bg));
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--surface-2));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--ink));
+  border: 3px solid rgb(var(--surface-2));
+  border-radius: 0;
+}
+
+@layer components {
+  /* ---- type -------------------------------------------------------------- */
+  .display,
+  .chapter-title {
+    font-family: var(--font-display, "Archivo", "Segoe UI", sans-serif);
+    font-weight: 700;
+    letter-spacing: -0.022em;
+  }
+  .chapter-title {
+    font-size: clamp(26px, 3.1vw, 40px);
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .lede {
+    max-width: 74ch;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgb(var(--ink-2));
+  }
+  .eyebrow,
+  .label-xs {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 9.5px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: rgb(var(--ink-3));
+  }
+  .mono {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- page rhythm ------------------------------------------------------- */
+  .page {
+    @apply mx-auto w-full max-w-[1500px] space-y-8 px-5 py-7 sm:px-7 lg:space-y-10 lg:px-8 lg:py-9;
+  }
+  .rule {
+    @apply border-t-2 border-ink;
+  }
+  .hairline {
+    @apply border-t border-line/20;
+  }
+
+  /* ---- surfaces ---------------------------------------------------------- */
+  .panel {
+    @apply border-2 border-ink bg-surface shadow-hard;
+  }
+  .kpi {
+    @apply border-2 border-ink bg-surface p-4 shadow-hard-sm;
+  }
+
+  /* ---- controls ---------------------------------------------------------- */
+  .field {
+    @apply w-full rounded-none border-2 border-ink bg-surface px-2.5 py-1.5 text-[13px] text-ink outline-none
+      placeholder:text-ink-3 focus:bg-surface-2;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-none border-2 border-ink bg-surface px-3 py-1.5
+      text-[12px] font-semibold text-ink no-underline shadow-hard-sm transition-all hover:-translate-y-[1px]
+      hover:shadow-hard active:translate-y-0 active:shadow-none disabled:cursor-not-allowed disabled:opacity-40
+      disabled:hover:translate-y-0 disabled:hover:shadow-hard-sm;
+  }
+  .btn-primary {
+    @apply bg-ink text-surface hover:bg-ink;
+  }
+  .btn-ghost {
+    @apply border-transparent bg-transparent shadow-none hover:border-ink hover:shadow-hard-sm;
+  }
+  .link {
+    @apply font-medium underline decoration-1 underline-offset-2 hover:no-underline;
+  }
+
+  /* ---- tables ------------------------------------------------------------ */
+  .table-base {
+    @apply w-full border-collapse text-[12px];
+  }
+  .table-base thead th {
+    @apply sticky top-0 z-10 border-b-2 border-ink bg-surface-2 px-3 py-2 text-left font-mono text-[9px]
+      font-medium uppercase tracking-[0.12em] text-ink-2;
+  }
+  .table-base tbody td {
+    @apply border-b border-ink/15 px-3 py-2 align-middle text-ink-2;
+  }
+  .table-base tbody tr:hover {
+    @apply bg-surface-2;
+  }
+}
+
+/* MapLibre controls, retuned to the Approva palette */
+.maplibregl-ctrl-group {
+  background: rgb(var(--surface)) !important;
+  border: 2px solid rgb(var(--line)) !important;
+  border-radius: 0 !important;
+  box-shadow: 3px 3px 0 0 rgb(var(--line)) !important;
+}
+.maplibregl-ctrl-group button {
+  width: 28px !important;
+  height: 28px !important;
+}
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid rgb(var(--line)) !important;
+}
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: none;
+}
+.maplibregl-ctrl-attrib {
+  background: rgb(var(--surface) / 0.92) !important;
+  color: rgb(var(--ink-3)) !important;
+  border: 1px solid rgb(var(--line));
+  font-size: 10px !important;
+}
+.maplibregl-ctrl-attrib a {
+  color: rgb(var(--ink-2)) !important;
+}
+.maplibregl-popup-content {
+  background: rgb(var(--surface)) !important;
+  color: rgb(var(--ink)) !important;
+  border: 2px solid rgb(var(--line));
+  border-radius: 0 !important;
+  padding: 8px 10px !important;
+  font-size: 11.5px;
+  box-shadow: 4px 4px 0 0 rgb(var(--line)) !important;
+}
+.maplibregl-popup-tip {
+  border-top-color: rgb(var(--line)) !important;
+  border-bottom-color: rgb(var(--line)) !important;
+}
+.maplibregl-popup-close-button {
+  color: rgb(var(--ink-3));
+  font-size: 14px;
+}

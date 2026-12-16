@@ -1,0 +1,64 @@
+{
+  "version": "tree-evidence-0.1-experimental",
+  "name": "TREE-EVIDENCE v0.1 (experimental, uncalibrated)",
+  "calibration_status": "EXPERIMENTAL_UNCALIBRATED",
+  "created": "2026-11-24",
+  "description": "Additive evidence-weighted indicator E = wD*D + wP*P + wR*R + wS*S + wQ*Q. Weights are provisional priors set for pipeline testing, NOT fitted on a labelled reference dataset. Output is an evidence indicator about genuine canopy disturbance, never a probability of unlawful activity.",
+  "weights": { "D": 0.32, "P": 0.24, "R": 0.2, "S": 0.14, "Q": 0.1 },
+  "features": {
+    "D": {
+      "label": "Magnitude of vegetation change",
+      "source": "delta NDVI / NBR against seasonal baseline",
+      "range": [-0.5, 0.0],
+      "missing_policy": "impute_neutral",
+      "neutral": 0.15
+    },
+    "P": {
+      "label": "Persistence across observations",
+      "source": "share of clear post-disturbance observations retaining the change",
+      "range": [0, 1],
+      "missing_policy": "penalise_uncertainty",
+      "neutral": 0.1
+    },
+    "R": {
+      "label": "Independent corroboration",
+      "source": "radar backscatter change, higher-resolution imagery, field observation",
+      "range": [0, 1],
+      "missing_policy": "impute_neutral",
+      "neutral": 0.0
+    },
+    "S": {
+      "label": "Spatial and environmental context",
+      "source": "patch shape, distance to construction/road, land cover, burn context",
+      "range": [0, 1],
+      "missing_policy": "impute_neutral",
+      "neutral": 0.25
+    },
+    "Q": {
+      "label": "Image and measurement quality",
+      "source": "cloud cover, valid pixel share, resolution adequacy, view geometry",
+      "range": [0, 1],
+      "missing_policy": "penalise_uncertainty",
+      "neutral": 0.2
+    }
+  },
+  "bands": [
+    { "min": 0.7, "code": "ELEVATED", "label": "Elevated evidence indicator" },
+    { "min": 0.5, "code": "MODERATE", "label": "Moderate evidence indicator" },
+    { "min": 0.3, "code": "LOW", "label": "Low evidence indicator" },
+    { "min": 0.0, "code": "MINIMAL", "label": "Minimal evidence indicator" }
+  ],
+  "uncertainty": {
+    "base": 0.12,
+    "missing_feature_penalty": 0.08,
+    "low_quality_penalty": 0.12,
+    "single_observation_penalty": 0.08,
+    "note": "Uncertainty reflects evidence completeness and data quality, not statistical confidence intervals from a calibrated model."
+  },
+  "limitations": [
+    "Weights are provisional priors, not fitted parameters.",
+    "No independent validation dataset has been used to calibrate this version.",
+    "The score does not establish legal status, intent or responsibility.",
+    "A missing permission record does not imply that no permission was granted."
+  ]
+}

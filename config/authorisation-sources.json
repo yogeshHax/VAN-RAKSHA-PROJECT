@@ -1,0 +1,41 @@
+{
+  "description": "State-specific official tree-felling permission sources. Each connector records what was actually reachable. A connector with no machine-readable feed returns AUTHORISATION_UNKNOWN, never a finding that a removal was unauthorised.",
+  "connectors": [
+    {
+      "id": "conn-dl-forest",
+      "state_code": "IN-DL",
+      "name": "Delhi Forest Department — public website",
+      "authority": "Department of Forests & Wildlife, GNCT of Delhi",
+      "source_url": "https://forest.delhi.gov.in/",
+      "access_method": "HTTP GET of the public department page; no documented machine-readable permission endpoint",
+      "connector_type": "HTTP_HTML"
+    },
+    {
+      "id": "conn-dl-tree-officer",
+      "state_code": "IN-DL",
+      "name": "Delhi tree officer permissions — manual register",
+      "authority": "Tree Officer under the Delhi Preservation of Trees Act, 1994",
+      "source_url": "https://forest.delhi.gov.in/",
+      "access_method": "Reviewer enters permission records from an official written response; nothing is scraped",
+      "connector_type": "MANUAL_ENTRY"
+    },
+    {
+      "id": "conn-ka-aranya",
+      "state_code": "IN-KA",
+      "name": "Karnataka Forest Department (Aranya) — public website",
+      "authority": "Karnataka Forest Department",
+      "source_url": "https://aranya.gov.in/",
+      "access_method": "HTTP GET of the public department page; no documented machine-readable felling-permission endpoint",
+      "connector_type": "HTTP_HTML"
+    },
+    {
+      "id": "conn-ka-manual",
+      "state_code": "IN-KA",
+      "name": "Karnataka tree-felling permissions — manual register",
+      "authority": "Karnataka Forest Department / Tree Authority",
+      "source_url": "https://aranya.gov.in/",
+      "access_method": "Reviewer enters permission records from an official written response; nothing is scraped",
+      "connector_type": "MANUAL_ENTRY"
+    }
+  ]
+}

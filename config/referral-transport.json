@@ -1,0 +1,17 @@
+{
+  "enabled": false,
+  "description": "Outbound referral transport. Disabled by default: no organisation has consented to receive referrals, so no message may leave this machine. Turning a transport on requires (a) a consenting organisation with a written consent reference, (b) a verification record, (c) a human approval for the specific referral, and (d) credentials supplied through environment variables, never committed.",
+  "transports": {
+    "EMAIL": {
+      "provider": "SMTP",
+      "env": { "host": "VR_SMTP_HOST", "port": "VR_SMTP_PORT", "user": "VR_SMTP_USER", "pass": "VR_SMTP_PASS" },
+      "status": "NOT_CONFIGURED"
+    },
+    "WEBHOOK": {
+      "provider": "HTTPS POST",
+      "env": { "url": "VR_REFERRAL_WEBHOOK_URL", "token": "VR_REFERRAL_WEBHOOK_TOKEN" },
+      "status": "NOT_CONFIGURED"
+    }
+  },
+  "testingOnly": "The SIMULATED channel stays available only for the local sandbox organisation and never transmits."
+}

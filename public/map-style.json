@@ -1,0 +1,114 @@
+{
+  "version": 8,
+  "name": "VAN-RAKSHA Delhi",
+  "glyphs": "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+  "sources": {
+    "ofm": {
+      "type": "vector",
+      "url": "https://tiles.openfreemap.org/planet",
+      "attribution": "© OpenStreetMap contributors · tiles by OpenFreeMap"
+    },
+    "esri": {
+      "type": "raster",
+      "tiles": ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+      "tileSize": 256,
+      "maxzoom": 19,
+      "attribution": "Imagery © Esri, Maxar, Earthstar Geographics — display basemap only, not used for measurement"
+    },
+    "dem": {
+      "type": "raster-dem",
+      "tiles": ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
+      "encoding": "terrarium",
+      "tileSize": 256,
+      "maxzoom": 12,
+      "attribution": "Elevation: AWS Terrain Tiles (SRTM/GMTED derived)"
+    }
+  },
+  "layers": [
+    { "id": "bg", "type": "background", "paint": { "background-color": "#0d1210" } },
+    {
+      "id": "esri-imagery",
+      "type": "raster",
+      "source": "esri",
+      "layout": { "visibility": "visible" },
+      "paint": { "raster-opacity": 1, "raster-saturation": 0.08, "raster-contrast": 0.04, "raster-brightness-max": 1 }
+    },
+    {
+      "id": "vec-water",
+      "type": "fill",
+      "source": "ofm",
+      "source-layer": "water",
+      "layout": { "visibility": "none" },
+      "paint": { "fill-color": "#12242c", "fill-opacity": 0.9 }
+    },
+    {
+      "id": "vec-park",
+      "type": "fill",
+      "source": "ofm",
+      "source-layer": "park",
+      "layout": { "visibility": "none" },
+      "paint": { "fill-color": "#1d3327", "fill-opacity": 0.55 }
+    },
+    {
+      "id": "vec-landuse",
+      "type": "fill",
+      "source": "ofm",
+      "source-layer": "landuse",
+      "layout": { "visibility": "none" },
+      "paint": { "fill-color": "#1a211d", "fill-opacity": 0.35 }
+    },
+    {
+      "id": "vec-roads",
+      "type": "line",
+      "source": "ofm",
+      "source-layer": "transportation",
+      "layout": { "visibility": "none" },
+      "paint": {
+        "line-color": ["match", ["get", "class"], ["motorway", "trunk"], "#4a5b50", ["primary", "secondary"], "#3b4a41", "#28322c"],
+        "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.4, 16, 2.4]
+      }
+    },
+    {
+      "id": "hillshade",
+      "type": "hillshade",
+      "source": "dem",
+      "layout": { "visibility": "none" },
+      "paint": {
+        "hillshade-exaggeration": 0.45,
+        "hillshade-shadow-color": "#050706",
+        "hillshade-highlight-color": "#33443a",
+        "hillshade-accent-color": "#1a241f"
+      }
+    },
+    {
+      "id": "buildings-fill",
+      "type": "fill",
+      "source": "ofm",
+      "source-layer": "building",
+      "minzoom": 13,
+      "layout": { "visibility": "none" },
+      "paint": { "fill-color": "#232c27", "fill-opacity": 0.5, "fill-outline-color": "#2c3731" }
+    },
+    {
+      "id": "buildings-3d",
+      "type": "fill-extrusion",
+      "source": "ofm",
+      "source-layer": "building",
+      "minzoom": 13.5,
+      "layout": { "visibility": "none" },
+      "paint": {
+        "fill-extrusion-color": [
+          "interpolate",
+          ["linear"],
+          ["coalesce", ["get", "render_height"], 6],
+          0, "#243029",
+          20, "#2e3d34",
+          80, "#3a4c41"
+        ],
+        "fill-extrusion-height": ["coalesce", ["get", "render_height"], 6],
+        "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
+        "fill-extrusion-opacity": 0.88
+      }
+    }
+  ]
+}

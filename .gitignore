@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/cache/
+logs/
+tmpdata/
+.env
+.env.local
+*.log
+__pycache__/
+*.pyc
+.venv/
+backend/.venv/
+public/observations/
